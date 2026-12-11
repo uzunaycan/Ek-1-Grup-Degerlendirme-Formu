@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ek 1 • Grup değerlendirme formu (5. sayfa grup çalışması için)</title>
+    <style>
+        /* Sıfırlama ve Temel Tipografi (Çevrimdışı / Sıfır Dış Bağımlılık) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --brand-purple: #4A2C6B;
+            --brand-purple-hover: #3C2258;
+            --brand-purple-light: #F3EEF8;
+            --brand-purple-selected: #EFE8F6;
+            --brand-purple-border: #9B85B5;
+            --cell-border: #D8D0E3;
+            --row-alt: #F5F4F0;
+            --text-dark: #1F1F24;
+            --text-muted: #5A4673;
+            --bg-page: #F8F7FA;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            -webkit-tap-highlight-color: transparent;
+            line-height: 1.45;
+        }
+
+        /* Ana Kart Çerçevesi (Görselle birebir uyumlu: 2px solid #4A2C6B, border-radius: 16px) */
+        .main-card {
+            width: 100%;
+            max-width: 1060px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--brand-purple);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(74, 44, 107, 0.06);
+        }
+
+        /* Üst Başlık Bandı */
+        .card-header {
+            background-color: var(--brand-purple);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-icon-circle svg {
+            width: 20px;
+            height: 20px;
+            color: var(--brand-purple);
+        }
+
+        .card-title {
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+
+        /* İçerik Gövdesi */
+        .card-body {
+            padding: 20px 26px 22px 26px;
+        }
+
+        .instruction-text {
+            color: var(--text-dark);
+            font-size: 16.5px;
+            line-height: 1.48;
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+
+        .instruction-highlight {
+            color: var(--brand-purple);
+            font-weight: 600;
+        }
+
+        /* Tablo Dış Çerçevesi (border: 1.5px solid #9B85B5, border-radius: 14px) */
+        .table-wrapper {
+            width: 100%;
+            border: 1.5px solid var(--brand-purple-border);
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #FFFFFF;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        col.col-criterion {
+            width: auto;
+        }
+
+        col.col-score {
+            width: 74px;
+        }
+
+        thead tr {
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            user-select: none;
+        }
+
+        thead th {
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        thead th:not(:last-child) {
+            border-right: 1px solid #634387;
+        }
+
+        tbody tr.row-even {
+            background-color: #FFFFFF;
+        }
+
+        tbody tr.row-odd {
+            background-color: var(--row-alt);
+        }
+
+        tbody tr:not(:last-child) {
+            border-bottom: 1px solid var(--cell-border);
+        }
+
+        td.criterion-cell {
+            padding: 13px 20px;
+            font-size: 16px;
+            color: var(--text-dark);
+            line-height: 1.4;
+            border-right: 1px solid var(--cell-border);
+            vertical-align: middle;
+        }
+
+        td.score-cell {
+            padding: 0;
+            vertical-align: middle;
+        }
+
+        td.score-cell:not(:last-child) {
+            border-right: 1px solid var(--cell-border);
+        }
+
+        /* Etkileşimli Puan Hücre Butonu (Akıllı Tahta ve Tablet Dostu) */
+        .rating-btn {
+            width: 100%;
+            height: 100%;
+            min-height: 50px;
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+            position: relative;
+        }
+
+        .rating-btn:hover:not(.is-selected) {
+            background-color: rgba(74, 44, 107, 0.07);
+        }
+
+        .rating-btn:focus-visible {
+            outline: none;
+            box-shadow: inset 0 0 0 2.5px var(--brand-purple);
+        }
+
+        .rating-btn.is-selected {
+            background-color: var(--brand-purple-selected);
+            box-shadow: inset 0 0 0 2px var(--brand-purple);
+        }
+
+        .hint-number {
+            opacity: 0;
+            color: var(--brand-purple);
+            font-weight: 700;
+            font-size: 15px;
+            transition: opacity 0.15s ease;
+            pointer-events: none;
+        }
+
+        .rating-btn:hover:not(.is-selected) .hint-number {
+            opacity: 0.4;
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.14); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .check-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: popCheck 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            box-shadow: 0 2px 6px rgba(74, 44, 107, 0.25);
+        }
+
+        .check-badge svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Alt Kontrol Şeridi */
+        .bottom-bar {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #E6DFEE;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .score-summary-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background-color: #F5F2F9;
+            border: 1px solid var(--cell-border);
+            color: var(--brand-purple);
+            font-size: 14.5px;
+        }
+
+        .score-pill-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .score-pill-value {
+            font-weight: 700;
+            font-size: 16px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score-pill-count {
+            font-size: 13px;
+            color: #745E8E;
+            font-weight: 500;
+        }
+
+        .inline-feedback {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .inline-feedback.visible {
+            display: inline-flex;
+        }
+
+        .fb-high {
+            background-color: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .fb-mid {
+            background-color: var(--brand-purple-light);
+            color: var(--brand-purple);
+            border: 1px solid var(--cell-border);
+        }
+
+        .fb-low {
+            background-color: #FFFBEB;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .btn-secondary {
+            background-color: #FFFFFF;
+            color: var(--brand-purple);
+            border: 1.5px solid var(--brand-purple-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: #F5F2F9;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            border: 1.5px solid var(--brand-purple);
+            box-shadow: 0 2px 8px rgba(74, 44, 107, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-purple-hover);
+            border-color: var(--brand-purple-hover);
+        }
+
+        /* =========================================================
+           SONUÇ VE KAYDETME EKRANI (MODAL OVERLAY)
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(25, 16, 37, 0.62);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 780px;
+            max-height: 92vh;
+            background-color: #FFFFFF;
+            border: 2px solid var(--brand-purple);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(25, 16, 37, 0.28);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: modalFadeIn 0.22s ease-out forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            padding: 15px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-title {
+            font-size: 18.5px;
+            font-weight: 700;
+        }
+
+        .modal-close-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .modal-close-icon:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .modal-body {
+            padding: 20px 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Opsiyonel Grup Bilgisi Giriş Alanları */
+        .group-inputs-box {
+            background-color: #F8F6FB;
+            border: 1.5px solid var(--cell-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .group-inputs-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--brand-purple);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .group-inputs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .input-group label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1.5px solid var(--brand-purple-border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-dark);
+            background-color: #FFFFFF;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--brand-purple);
+            box-shadow: 0 0 0 3px rgba(74, 44, 107, 0.14);
+        }
+
+        /* Özet Puan ve Değerlendirme Kartı */
+        .summary-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: linear-gradient(135deg, #F5F1FA 0%, #ECE4F6 100%);
+            border: 1.5px solid var(--brand-purple-border);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .summary-score-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .score-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(74, 44, 107, 0.25);
+        }
+
+        .score-circle-main {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .score-circle-sub {
+            font-size: 11px;
+            opacity: 0.85;
+            font-weight: 600;
+        }
+
+        .summary-feedback-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--brand-purple);
+            margin-bottom: 3px;
+        }
+
+        .summary-feedback-text p {
+            font-size: 13.5px;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .percentage-badge {
+            background-color: #FFFFFF;
+            color: var(--brand-purple);
+            border: 1.5px solid var(--brand-purple);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Seçilen Ölçütler Özet Listesi */
+        .summary-list {
+            border: 1.5px solid var(--cell-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .summary-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 15px;
+            font-size: 14px;
+        }
+
+        .summary-list-item:nth-child(odd) {
+            background-color: #FFFFFF;
+        }
+
+        .summary-list-item:nth-child(even) {
+            background-color: var(--row-alt);
+        }
+
+        .summary-list-item:not(:last-child) {
+            border-bottom: 1px solid var(--cell-border);
+        }
+
+        .summary-item-text {
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .summary-item-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+        }
+
+        .summary-item-badge.unanswered {
+            background-color: #E5E0EC;
+            color: #5A4673;
+        }
+
+        /* Modal Alt İndirme ve Kapatma Butonları */
+        .modal-footer {
+            padding: 15px 22px;
+            background-color: #F8F6FB;
+            border-top: 1px solid var(--cell-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .export-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-export-png {
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            border: 1.5px solid var(--brand-purple);
+            box-shadow: 0 2px 8px rgba(74, 44, 107, 0.22);
+        }
+
+        .btn-export-png:hover {
+            background-color: var(--brand-purple-hover);
+        }
+
+        .btn-export-report {
+            background-color: #FFFFFF;
+            color: var(--brand-purple);
+            border: 1.5px solid var(--brand-purple);
+        }
+
+        .btn-export-report:hover {
+            background-color: var(--brand-purple-light);
+        }
+
+        /* Bildirim Kutusu (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 200;
+            background-color: var(--brand-purple);
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(25, 16, 37, 0.25);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(80px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Mobil ve Tablet Uyumluluğu */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            .card-header {
+                padding: 12px 16px;
+            }
+            .card-title {
+                font-size: 16.5px;
+            }
+            .card-body {
+                padding: 15px 14px 18px 14px;
+            }
+            .instruction-text {
+                font-size: 14.5px;
+            }
+            col.col-score {
+                width: 48px;
+            }
+            thead th {
+                font-size: 15px;
+                padding: 10px 4px;
+            }
+            td.criterion-cell {
+                padding: 11px 12px;
+                font-size: 14px;
+            }
+            .rating-btn {
+                min-height: 46px;
+            }
+            .check-badge {
+                width: 26px;
+                height: 26px;
+            }
+            .action-buttons {
+                width: 100%;
+                justify-content: stretch;
+            }
+            .action-buttons .btn {
+                flex: 1;
+            }
+            .group-inputs-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-footer {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+            .export-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANA DEĞERLENDİRME FORMU KARTI -->
+    <main class="main-card">
+        <!-- Üst Başlık Bandı -->
+        <header class="card-header">
+            <div class="header-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h1 class="card-title">
+                Ek 1 • Grup değerlendirme formu (5. sayfa grup çalışması için)
+            </h1>
+        </header>
+
+        <!-- Form Gövdesi -->
+        <div class="card-body">
+            <!-- Yönerge Metni -->
+            <p class="instruction-text">
+                Formu grup olarak birlikte doldurunuz; her ölçüt için grubunuzun <span class="instruction-highlight">ortak</span> puanını işaretleyiniz. 1: Hiç · 2: Kısmen · 3: Çoğunlukla · 4: Tamamen
+            </p>
+
+            <!-- Ölçütler Tablosu -->
+            <div class="table-wrapper">
+                <table role="grid" aria-label="Grup değerlendirme ölçütleri tablosu">
+                    <colgroup>
+                        <col class="col-criterion">
+                        <col class="col-score">
+                        <col class="col-score">
+                        <col class="col-score">
+                        <col class="col-score">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Ölçüt</th>
+                            <th scope="col" title="1: Hiç">1</th>
+                            <th scope="col" title="2: Kısmen">2</th>
+                            <th scope="col" title="3: Çoğunlukla">3</th>
+                            <th scope="col" title="4: Tamamen">4</th>
+                        </tr>
+                    </thead>
+                    <tbody id="criteria-tbody">
+                        <!-- Satırlar JS ile oluşturulur -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Alt Bilgi ve Kontrol Çubuğu -->
+            <div class="bottom-bar">
+                <div class="score-summary-group">
+                    <div class="score-pill">
+                        <span class="score-pill-label">Toplam Puan:</span>
+                        <span id="total-score" class="score-pill-value">0 / 20</span>
+                        <span id="answered-count" class="score-pill-count">(0/5 ölçüt)</span>
+                    </div>
+                    <div id="inline-feedback" class="inline-feedback"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="btn-reset" class="btn btn-secondary" title="Tüm seçimleri temizle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        <span>Temizle</span>
+                    </button>
+
+                    <button type="button" id="btn-open-modal" class="btn btn-primary" title="Değerlendirmeyi tamamla ve kaydetme ekranını aç">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        <span>Değerlendirmeyi Tamamla &amp; Kaydet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SONUÇ VE KAYDETME EKRANI (MODAL) -->
+    <div id="result-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+        <div class="modal-dialog">
+            <!-- Modal Başlık -->
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="header-icon-circle" style="width:32px;height:32px;" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 id="modal-heading" class="modal-title">Grup Değerlendirme Özeti ve Kayıt</h2>
+                </div>
+                <button type="button" id="btn-close-x" class="modal-close-icon" aria-label="Pencereyi kapat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal İçerik -->
+            <div class="modal-body">
+                <!-- Opsiyonel Grup Bilgileri -->
+                <div class="group-inputs-box">
+                    <div class="group-inputs-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>Grup Bilgileri (İsteğe Bağlı – İndirilen Dosyaya Eklenir)</span>
+                    </div>
+                    <div class="group-inputs-grid">
+                        <div class="input-group">
+                            <label for="input-group-name">Grup Adı / Numarası</label>
+                            <input type="text" id="input-group-name" placeholder="Örn: 1. Grup veya Yıldızlar Grubu" maxlength="60">
+                        </div>
+                        <div class="input-group">
+                            <label for="input-class-name">Sınıf / Şube</label>
+                            <input type="text" id="input-class-name" placeholder="Örn: 5-A" maxlength="30">
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="input-members">Grup Üyeleri</label>
+                            <input type="text" id="input-members" placeholder="Örn: Ali, Ayşe, Mehmet, Zeynep" maxlength="140">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puan ve Yüzde Özet Kartı -->
+                <div class="summary-banner">
+                    <div class="summary-score-block">
+                        <div class="score-circle">
+                            <span id="modal-score-main" class="score-circle-main">0/20</span>
+                            <span class="score-circle-sub">PUAN</span>
+                        </div>
+                        <div class="summary-feedback-text">
+                            <h3 id="modal-feedback-title">Değerlendirme Durumu</h3>
+                            <p id="modal-feedback-desc">Grup ortak değerlendirme sonuçlarınız aşağıda özetlenmiştir.</p>
+                        </div>
+                    </div>
+                    <div id="modal-percentage-badge" class="percentage-badge">%0 Başarı</div>
+                </div>
+
+                <!-- Ölçüt Bazlı Detay Listesi -->
+                <div id="modal-summary-list" class="summary-list">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </div>
+
+            <!-- Modal Alt Kaydetme / Kapatma Butonları -->
+            <div class="modal-footer">
+                <button type="button" id="btn-close-modal" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <span>Ekranı Kapat / Düzenle</span>
+                </button>
+
+                <div class="export-buttons">
+                    <button type="button" id="btn-download-report" class="btn btn-export-report">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <span>Metin / Rapor Olarak İndir</span>
+                    </button>
+
+                    <button type="button" id="btn-download-png" class="btn btn-export-png">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span>Görsel (PNG) Olarak İndir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim Kutusu (alert() yerine) -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-text">İşlem tamamlandı.</span>
+    </div>
+
+    <script>
+        /**
+         * Görseldeki birebir ölçüt metinleri (değiştirilmeden korunmuştur)
+         */
+        const CRITERIA_LIST = [
+            "Görevleri grup üyeleri arasında adil biçimde paylaştık.",
+            "Her üye öteleme çizimini kendisi yaptı ve açıkladı.",
+            "Birbirimizin çizimini asetatla kontrol edip yapıcı geri bildirim verdik.",
+            "Çizim yöntemlerini (kare sayma, asetat) karşılaştırıp ortak karara vardık.",
+            "Birbirimizi dinledik; söz hakkına saygı gösterdik."
+        ];
+
+        const SCORE_LABELS = {
+            1: "Hiç",
+            2: "Kısmen",
+            3: "Çoğunlukla",
+            4: "Tamamen"
+        };
+
+        // Durum: Her ölçüt için seçilen puan (null = seçilmedi)
+        let selectedScores = new Array(CRITERIA_LIST.length).fill(null);
+
+        // DOM Referansları
+        const tbodyEl = document.getElementById('criteria-tbody');
+        const totalScoreEl = document.getElementById('total-score');
+        const answeredCountEl = document.getElementById('answered-count');
+        const inlineFeedbackEl = document.getElementById('inline-feedback');
+        const btnReset = document.getElementById('btn-reset');
+        const btnOpenModal = document.getElementById('btn-open-modal');
+
+        // Modal Referansları
+        const resultModal = document.getElementById('result-modal');
+        const btnCloseX = document.getElementById('btn-close-x');
+        const btnCloseModal = document.getElementById('btn-close-modal');
+        const btnDownloadPng = document.getElementById('btn-download-png');
+        const btnDownloadReport = document.getElementById('btn-download-report');
+        const modalScoreMain = document.getElementById('modal-score-main');
+        const modalPercentageBadge = document.getElementById('modal-percentage-badge');
+        const modalFeedbackTitle = document.getElementById('modal-feedback-title');
+        const modalFeedbackDesc = document.getElementById('modal-feedback-desc');
+        const modalSummaryList = document.getElementById('modal-summary-list');
+
+        // Grup Bilgi Inputları
+        const inputGroupName = document.getElementById('input-group-name');
+        const inputClassName = document.getElementById('input-class-name');
+        const inputMembers = document.getElementById('input-members');
+
+        // Toast Referansları
+        const toastEl = document.getElementById('toast');
+        const toastTextEl = document.getElementById('toast-text');
+        let toastTimer = null;
+
+        /**
+         * Kullanıcıya bildirim gösterir (alert yerine)
+         */
+        function showToast(msg) {
+            toastTextEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2500);
+        }
+
+        /**
+         * Hesaplanmış puan, yüzde ve yapıcı geri bildirim metinlerini döndürür
+         */
+        function getEvaluationStats() {
+            const answered = selectedScores.filter(s => s !== null).length;
+            const total = selectedScores.reduce((sum, val) => sum + (val || 0), 0);
+            const maxScore = CRITERIA_LIST.length * 4; // 20
+            const percentage = Math.round((total / maxScore) * 100);
+
+            let title = "";
+            let desc = "";
+            let level = "mid";
+
+            if (answered === 0) {
+                title = "Henüz Puanlama Yapılmadı";
+                desc = "Değerlendirme tablosundan ölçütler için ortak grup puanınızı seçebilirsiniz.";
+                level = "low";
+            } else if (answered < CRITERIA_LIST.length) {
+                title = `Eksik Ölçüt Var (${answered}/${CRITERIA_LIST.length} İşaretlendi)`;
+                desc = "Tüm ölçütleri işaretlemeniz grubunuzun ortak çalışmasını daha sağlıklı yansıtacaktır.";
+                level = "low";
+            } else if (total >= 17) {
+                title = "Harika Bir Grup İş Birliği!";
+                desc = "Görev paylaşımı, çizim kontrolü ve iletişim süreçlerinde grubunuz örnek bir uyum sergiledi.";
+                level = "high";
+            } else if (total >= 12) {
+                title = "İyi Düzeyde Grup Çalışması";
+                desc = "Grup çalışmanız genel olarak başarılı; birbirinizi dinleme ve geri bildirim adımlarını daha da güçlendirebilirsiniz.";
+                level = "mid";
+            } else {
+                title = "Grup İçi İş Birliği Geliştirilebilir";
+                desc = "Bir sonraki etkinlikte görev dağılımı ve ortak karar alma adımlarına daha fazla zaman ayırabilirsiniz.";
+                level = "low";
+            }
+
+            return { answered, total, maxScore, percentage, title, desc, level };
+        }
+
+        /**
+         * Ana tablo satırlarını oluşturur ve günceller
+         */
+        function renderTable() {
+            tbodyEl.innerHTML = '';
+
+            CRITERIA_LIST.forEach((criterionText, rowIndex) => {
+                const tr = document.createElement('tr');
+                tr.className = rowIndex % 2 === 0 ? 'row-even' : 'row-odd';
+
+                const tdCriterion = document.createElement('td');
+                tdCriterion.className = 'criterion-cell';
+                tdCriterion.textContent = criterionText;
+                tr.appendChild(tdCriterion);
+
+                for (let score = 1; score <= 4; score++) {
+                    const isSelected = selectedScores[rowIndex] === score;
+                    const tdScore = document.createElement('td');
+                    tdScore.className = 'score-cell';
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `rating-btn ${isSelected ? 'is-selected' : ''}`;
+                    btn.setAttribute('role', 'radio');
+                    btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                    btn.setAttribute('aria-label', `${criterionText} - Puan ${score}: ${SCORE_LABELS[score]}`);
+                    btn.title = `${score}: ${SCORE_LABELS[score]}`;
+
+                    if (isSelected) {
+                        btn.innerHTML = `
+                            <span class="check-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                        `;
+                    } else {
+                        btn.innerHTML = `<span class="hint-number">${score}</span>`;
+                    }
+
+                    btn.addEventListener('click', () => {
+                        selectedScores[rowIndex] = (selectedScores[rowIndex] === score) ? null : score;
+                        renderTable();
+                    });
+
+                    // Klavye sol/sağ yön tuşları desteği
+                    btn.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowRight' && score < 4) {
+                            e.preventDefault();
+                            selectedScores[rowIndex] = score + 1;
+                            renderTable();
+                            focusCell(rowIndex, score + 1);
+                        } else if (e.key === 'ArrowLeft' && score > 1) {
+                            e.preventDefault();
+                            selectedScores[rowIndex] = score - 1;
+                            renderTable();
+                            focusCell(rowIndex, score - 1);
+                        }
+                    });
+
+                    tdScore.appendChild(btn);
+                    tr.appendChild(tdScore);
+                }
+
+                tbodyEl.appendChild(tr);
+            });
+
+            updateBottomBar();
+        }
+
+        function focusCell(rowIndex, score) {
+            const rows = tbodyEl.querySelectorAll('tr');
+            if (rows[rowIndex]) {
+                const buttons = rows[rowIndex].querySelectorAll('button');
+                if (buttons[score - 1]) buttons[score - 1].focus();
+            }
+        }
+
+        /**
+         * Ana formun alt şeridindeki puan ve özet rozetini günceller
+         */
+        function updateBottomBar() {
+            const stats = getEvaluationStats();
+            totalScoreEl.textContent = `${stats.total} / ${stats.maxScore}`;
+            answeredCountEl.textContent = `(${stats.answered}/${CRITERIA_LIST.length} ölçüt)`;
+
+            if (stats.answered === CRITERIA_LIST.length) {
+                inlineFeedbackEl.className = `inline-feedback visible fb-${stats.level}`;
+                inlineFeedbackEl.textContent = `✓ ${stats.title}`;
+            } else {
+                inlineFeedbackEl.className = 'inline-feedback';
+                inlineFeedbackEl.textContent = '';
+            }
+        }
+
+        /**
+         * Sonuç / Kaydetme Ekranını (Modal) doldurur ve açar
+         */
+        function openResultModal() {
+            const stats = getEvaluationStats();
+
+            modalScoreMain.textContent = `${stats.total}/${stats.maxScore}`;
+            modalPercentageBadge.textContent = `%${stats.percentage} (${stats.answered}/${CRITERIA_LIST.length} Ölçüt)`;
+            modalFeedbackTitle.textContent = stats.title;
+            modalFeedbackDesc.textContent = stats.desc;
+
+            // Ölçüt bazlı özet satırlarını oluştur
+            modalSummaryList.innerHTML = '';
+            CRITERIA_LIST.forEach((criterionText, idx) => {
+                const score = selectedScores[idx];
+                const item = document.createElement('div');
+                item.className = 'summary-list-item';
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'summary-item-text';
+                textSpan.textContent = `${idx + 1}. ${criterionText}`;
+
+                const badgeSpan = document.createElement('span');
+                if (score !== null) {
+                    badgeSpan.className = 'summary-item-badge';
+                    badgeSpan.textContent = `✓ ${score} Puan · ${SCORE_LABELS[score]}`;
+                } else {
+                    badgeSpan.className = 'summary-item-badge unanswered';
+                    badgeSpan.textContent = 'İşaretlenmedi';
+                }
+
+                item.appendChild(textSpan);
+                item.appendChild(badgeSpan);
+                modalSummaryList.appendChild(item);
+            });
+
+            resultModal.classList.add('open');
+        }
+
+        function closeResultModal() {
+            resultModal.classList.remove('open');
+        }
+
+        /**
+         * Helper: Blob verisini dosya olarak indirir (Tamamen çevrimdışı)
+         */
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        /**
+         * Helper: Canvas üzerinde yuvarlatılmış dikdörtgen çizer
+         */
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            const radius = typeof r === 'number'
+                ? { tl: r, tr: r, br: r, bl: r }
+                : { tl: 0, tr: 0, br: 0, bl: 0, ...r };
+            ctx.beginPath();
+            ctx.moveTo(x + radius.tl, y);
+            ctx.lineTo(x + w - radius.tr, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius.tr);
+            ctx.lineTo(x + w, y + h - radius.br);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius.br, y + h);
+            ctx.lineTo(x + radius.bl, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius.bl);
+            ctx.lineTo(x, y + radius.tl);
+            ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+            ctx.closePath();
+        }
+
+        /**
+         * 1. SEÇENEK: Tamamlanmış formu orijinal renkleri ve onay işaretleriyle
+         * yüksek çözünürlüklü PNG görseli olarak HTML5 Canvas üzerinde çizer ve indirir.
+         */
+        function downloadAsPNG() {
+            const stats = getEvaluationStats();
+            const groupName = inputGroupName.value.trim();
+            const className = inputClassName.value.trim();
+            const members = inputMembers.value.trim();
+
+            const scale = 2; // Yüksek DPI (Retina / Baskı kalitesi)
+            const width = 1080;
+            const hasGroupInfo = Boolean(groupName || className || members);
+            const groupBoxHeight = hasGroupInfo ? 74 : 0;
+            const height = 560 + groupBoxHeight;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale;
+            canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+
+            // Arka plan
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+
+            const pad = 20;
+            const cardX = pad;
+            const cardY = pad;
+            const cardW = width - pad * 2;
+            const cardH = height - pad * 2;
+
+            // Ana Kart Beyaz Dolgu ve Mor Çerçeve (#4A2C6B)
+            drawRoundRect(ctx, cardX, cardY, cardW, cardH, 16);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#4A2C6B';
+            ctx.stroke();
+
+            // Üst Mor Başlık Bandı
+            const headerH = 58;
+            drawRoundRect(ctx, cardX, cardY, cardW, headerH, { tl: 14, tr: 14, bl: 0, br: 0 });
+            ctx.fillStyle = '#4A2C6B';
+            ctx.fill();
+
+            // Başlıktaki Beyaz Daire ve Mor Tik İkonu
+            const circleX = cardX + 34;
+            const circleY = cardY + headerH / 2;
+            ctx.beginPath();
+            ctx.arc(circleX, circleY, 16, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(circleX - 7, circleY + 0.5);
+            ctx.lineTo(circleX - 2, circleY + 6);
+            ctx.lineTo(circleX + 8, circleY - 5.5);
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#4A2C6B';
+            ctx.stroke();
+
+            // Başlık Metni
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.textBaseline = 'middle';
+            ctx.textAlign = 'left';
+            ctx.fillText('Ek 1 • Grup değerlendirme formu (5. sayfa grup çalışması için)', cardX + 62, circleY + 1);
+
+            let cursorY = cardY + headerH + 22;
+
+            // Opsiyonel Grup Bilgileri Şeridi (Girildiyse)
+            if (hasGroupInfo) {
+                const infoX = cardX + 26;
+                const infoW = cardW - 52;
+                const infoH = 56;
+                drawRoundRect(ctx, infoX, cursorY, infoW, infoH, 10);
+                ctx.fillStyle = '#F5F2F9';
+                ctx.fill();
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = '#D8D0E3';
+                ctx.stroke();
+
+                ctx.fillStyle = '#4A2C6B';
+                ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+                const topLineParts = [];
+                if (groupName) topLineParts.push(`Grup: ${groupName}`);
+                if (className) topLineParts.push(`Sınıf: ${className}`);
+                const dateStr = new Date().toLocaleDateString('tr-TR');
+                topLineParts.push(`Tarih: ${dateStr}`);
+                ctx.fillText(topLineParts.join('   |   '), infoX + 14, cursorY + 20);
+
+                if (members) {
+                    ctx.fillStyle = '#1F1F24';
+                    ctx.font = '500 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+                    ctx.fillText(`Üyeler: ${members}`, infoX + 14, cursorY + 41);
+                } else {
+                    ctx.fillStyle = '#5A4673';
+                    ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+                    ctx.fillText('Grup ortak değerlendirme kaydı', infoX + 14, cursorY + 41);
+                }
+
+                cursorY += infoH + 18;
+            }
+
+            // Yönerge Metni
+            const contentX = cardX + 26;
+            const contentW = cardW - 52;
+            ctx.fillStyle = '#1F1F24';
+            ctx.font = '15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.fillText('Formu grup olarak birlikte doldurunuz; her ölçüt için grubunuzun ortak puanını işaretleyiniz. 1: Hiç · 2: Kısmen · 3: Çoğunlukla · 4: Tamamen', contentX, cursorY + 6);
+
+            cursorY += 28;
+
+            // Tablo Çizimi
+            const tableX = contentX;
+            const tableY = cursorY;
+            const tableW = contentW;
+            const scoreColW = 72;
+            const critColW = tableW - scoreColW * 4;
+            const thHeight = 44;
+            const rowHeight = 48;
+            const tableH = thHeight + rowHeight * CRITERIA_LIST.length;
+
+            // Tablo Dış Kırpma (Yuvarlatılmış Köşeler için)
+            ctx.save();
+            drawRoundRect(ctx, tableX, tableY, tableW, tableH, 13);
+            ctx.clip();
+
+            // Tablo Başlık Arka Planı
+            ctx.fillStyle = '#4A2C6B';
+            ctx.fillRect(tableX, tableY, tableW, thHeight);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 16.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Ölçüt', tableX + critColW / 2, tableY + thHeight / 2 + 1);
+
+            for (let s = 1; s <= 4; s++) {
+                const colCenterX = tableX + critColW + (s - 0.5) * scoreColW;
+                ctx.fillText(String(s), colCenterX, tableY + thHeight / 2 + 1);
+
+                // Başlık dikey çizgisi
+                ctx.beginPath();
+                ctx.moveTo(tableX + critColW + (s - 1) * scoreColW, tableY);
+                ctx.lineTo(tableX + critColW + (s - 1) * scoreColW, tableY + thHeight);
+                ctx.strokeStyle = '#634387';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            // Tablo Satırları
+            CRITERIA_LIST.forEach((text, idx) => {
+                const rY = tableY + thHeight + idx * rowHeight;
+                ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F5F4F0';
+                ctx.fillRect(tableX, rY, tableW, rowHeight);
+
+                // Satır altı yatay çizgi
+                if (idx < CRITERIA_LIST.length - 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(tableX, rY + rowHeight);
+                    ctx.lineTo(tableX + tableW, rY + rowHeight);
+                    ctx.strokeStyle = '#D8D0E3';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+
+                // Ölçüt Metni
+                ctx.fillStyle = '#1F1F24';
+                ctx.font = '15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(text, tableX + 18, rY + rowHeight / 2 + 1);
+
+                // Puan Hücreleri ve Seçili Onay İşaretleri
+                const chosenScore = selectedScores[idx];
+                for (let s = 1; s <= 4; s++) {
+                    const cellX = tableX + critColW + (s - 1) * scoreColW;
+
+                    // Dikey hücre çizgisi
+                    ctx.beginPath();
+                    ctx.moveTo(cellX, rY);
+                    ctx.lineTo(cellX, rY + rowHeight);
+                    ctx.strokeStyle = '#D8D0E3';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    if (chosenScore === s) {
+                        // Seçili hücre dolgusu
+                        ctx.fillStyle = '#EFE8F6';
+                        ctx.fillRect(cellX + 1, rY + 1, scoreColW - 2, rowHeight - 2);
+
+                        // Mor daire içinde beyaz tik
+                        const cx = cellX + scoreColW / 2;
+                        const cy = rY + rowHeight / 2;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+                        ctx.fillStyle = '#4A2C6B';
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.moveTo(cx - 6.5, cy + 0.5);
+                        ctx.lineTo(cx - 1.5, cy + 5.5);
+                        ctx.lineTo(cx + 7.5, cy - 5);
+                        ctx.lineWidth = 3;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        ctx.strokeStyle = '#FFFFFF';
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            ctx.restore();
+
+            // Tablo Dış Kenarlığı (#9B85B5)
+            drawRoundRect(ctx, tableX, tableY, tableW, tableH, 13);
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = '#9B85B5';
+            ctx.stroke();
+
+            // Alt Özet Bandı
+            const footerY = tableY + tableH + 20;
+            drawRoundRect(ctx, tableX, footerY, tableW, 48, 10);
+            ctx.fillStyle = '#F5F2F9';
+            ctx.fill();
+            ctx.lineWidth = 1.2;
+            ctx.strokeStyle = '#D8D0E3';
+            ctx.stroke();
+
+            ctx.fillStyle = '#4A2C6B';
+            ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`Toplam Puan: ${stats.total} / ${stats.maxScore}  (%${stats.percentage})`, tableX + 16, footerY + 25);
+
+            ctx.textAlign = 'right';
+            ctx.font = '600 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.fillText(stats.title, tableX + tableW - 16, footerY + 25);
+
+            // PNG olarak indir
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                    showToast('Görsel oluşturulurken bir hata oluştu.');
+                    return;
+                }
+                const safeGroup = groupName ? `_${groupName.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_')}` : '';
+                triggerBlobDownload(blob, `Ek1_Grup_Degerlendirme${safeGroup}.png`);
+                showToast('Değerlendirme formu PNG görseli olarak indirildi.');
+            }, 'image/png');
+        }
+
+        /**
+         * 2. SEÇENEK: Temiz, biçimlendirilmiş yazdırılabilir HTML raporu indirir
+         */
+        function downloadAsReport() {
+            const stats = getEvaluationStats();
+            const groupName = inputGroupName.value.trim() || 'Belirtilmedi';
+            const className = inputClassName.value.trim() || 'Belirtilmedi';
+            const members = inputMembers.value.trim() || 'Belirtilmedi';
+            const dateStr = new Date().toLocaleString('tr-TR');
+
+            const rowsHtml = CRITERIA_LIST.map((text, idx) => {
+                const s = selectedScores[idx];
+                const scoreText = s !== null ? `${s} / 4 (${SCORE_LABELS[s]})` : 'İşaretlenmedi';
+                const bg = idx % 2 === 0 ? '#FFFFFF' : '#F5F4F0';
+                return `
+                    <tr style="background:${bg};">
+                        <td style="padding:12px 14px;border:1px solid #D8D0E3;">${idx + 1}. ${text}</td>
+                        <td style="padding:12px 14px;border:1px solid #D8D0E3;text-align:center;font-weight:700;color:#4A2C6B;">${scoreText}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const reportHtml = `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ek 1 • Grup Değerlendirme Raporu</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1F1F24; padding: 28px; max-width: 820px; margin: 0 auto; }
+  .box { border: 2px solid #4A2C6B; border-radius: 14px; overflow: hidden; }
+  .head { background: #4A2C6B; color: #FFFFFF; padding: 16px 22px; font-size: 19px; font-weight: 700; }
+  .inner { padding: 22px; }
+  .meta { background: #F5F2F9; border: 1px solid #D8D0E3; border-radius: 10px; padding: 14px; margin-bottom: 18px; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+  th { background: #4A2C6B; color: #FFFFFF; padding: 11px 14px; border: 1px solid #4A2C6B; }
+  .summary { background: #EFE8F6; border: 1.5px solid #9B85B5; border-radius: 10px; padding: 15px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="head">✓ Ek 1 • Grup değerlendirme formu (5. sayfa grup çalışması için)</div>
+    <div class="inner">
+      <div class="meta">
+        <strong>Grup Adı / No:</strong> ${groupName} &nbsp;|&nbsp;
+        <strong>Sınıf:</strong> ${className} &nbsp;|&nbsp;
+        <strong>Tarih:</strong> ${dateStr}<br>
+        <strong>Grup Üyeleri:</strong> ${members}
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;">Ölçüt</th>
+            <th style="width:190px;">Ortak Grup Puanı</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="summary">
+        <strong style="color:#4A2C6B;font-size:17px;">Toplam Puan: ${stats.total} / ${stats.maxScore} (%${stats.percentage})</strong>
+        <p style="margin:6px 0 0 0;"><strong>${stats.title}:</strong> ${stats.desc}</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+            const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+            const safeGroup = inputGroupName.value.trim()
+                ? `_${inputGroupName.value.trim().replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_')}`
+                : '';
+            triggerBlobDownload(blob, `Ek1_Grup_Degerlendirme_Raporu${safeGroup}.html`);
+            showToast('Değerlendirme raporu dosya olarak indirildi.');
+        }
+
+        // Olay Dinleyicileri
+        btnReset.addEventListener('click', () => {
+            if (!selectedScores.some(s => s !== null)) {
+                showToast('Form zaten boş.');
+                return;
+            }
+            selectedScores = new Array(CRITERIA_LIST.length).fill(null);
+            renderTable();
+            showToast('Tüm seçimler temizlendi.');
+        });
+
+        btnOpenModal.addEventListener('click', openResultModal);
+        btnCloseX.addEventListener('click', closeResultModal);
+        btnCloseModal.addEventListener('click', closeResultModal);
+        btnDownloadPng.addEventListener('click', downloadAsPNG);
+        btnDownloadReport.addEventListener('click', downloadAsReport);
+
+        // Modal dışına tıklayınca kapatma
+        resultModal.addEventListener('click', (e) => {
+            if (e.target === resultModal) {
+                closeResultModal();
+            }
+        });
+
+        // ESC tuşu ile modal kapatma
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && resultModal.classList.contains('open')) {
+                closeResultModal();
+            }
+        });
+
+        // Başlangıç çizimi
+        renderTable();
+    </script>
+</body>
+</html>
